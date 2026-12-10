@@ -157,14 +157,14 @@ class UISlideOverlays {
                                     container.context,
                                     R.drawable.ic_notifications,
                                     "Notifications",
-                                    "",
                                     tag = "notifications",
                                     call = {
                                         subscription.doNotifications =
                                             menu?.selectOption(null, "notifications", true, true)
                                                 ?: subscription.doNotifications;
                                     },
-                                    invokeParent = false
+                                    invokeParent = false,
+                                    showSwitch = true
                                 ),
                                 if (StateSubscriptionGroups.instance.getSubscriptionGroups()
                                         .isNotEmpty()
@@ -231,67 +231,72 @@ class UISlideOverlays {
                                     container.context,
                                     R.drawable.ic_live_tv,
                                     "Livestreams",
-                                    "Check for livestreams",
+                                    description = "Check for livestreams",
                                     tag = "fetchLive",
                                     call = {
                                         subscription.doFetchLive =
                                             menu?.selectOption(null, "fetchLive", true, true)
                                                 ?: subscription.doFetchLive;
                                     },
-                                    invokeParent = false
+                                    invokeParent = false,
+                                    showSwitch = true
                                 ) else null,
                                 if (capabilities.hasType(ResultCapabilities.TYPE_STREAMS)) SlideUpMenuItem(
                                     container.context,
                                     R.drawable.ic_play,
                                     "Streams",
-                                    "Check for streams",
+                                    description = "Check for streams",
                                     tag = "fetchStreams",
                                     call = {
                                         subscription.doFetchStreams =
                                             menu?.selectOption(null, "fetchStreams", true, true)
                                                 ?: subscription.doFetchStreams;
                                     },
-                                    invokeParent = false
+                                    invokeParent = false,
+                                    showSwitch = true
                                 ) else null,
                                 if (capabilities.hasType(ResultCapabilities.TYPE_VIDEOS))
                                     SlideUpMenuItem(
                                         container.context,
                                         R.drawable.ic_play,
                                         "Videos",
-                                        "Check for videos",
+                                        description = "Check for videos",
                                         tag = "fetchVideos",
                                         call = {
                                             subscription.doFetchVideos =
                                                 menu?.selectOption(null, "fetchVideos", true, true)
                                                     ?: subscription.doFetchVideos;
                                         },
-                                        invokeParent = false
+                                        invokeParent = false,
+                                        showSwitch = true
                                     ) else if (capabilities.hasType(ResultCapabilities.TYPE_MIXED) || capabilities.types.isEmpty())
                                     SlideUpMenuItem(
                                         container.context,
                                         R.drawable.ic_play,
                                         "Content",
-                                        "Check for content",
+                                        description = "Check for content",
                                         tag = "fetchVideos",
                                         call = {
                                             subscription.doFetchVideos =
                                                 menu?.selectOption(null, "fetchVideos", true, true)
                                                     ?: subscription.doFetchVideos;
                                         },
-                                        invokeParent = false
+                                        invokeParent = false,
+                                        showSwitch = true
                                     ) else null,
                                 if (capabilities.hasType(ResultCapabilities.TYPE_POSTS)) SlideUpMenuItem(
                                     container.context,
                                     R.drawable.ic_chat,
                                     "Posts",
-                                    "Check for posts",
+                                    description = "Check for posts",
                                     tag = "fetchPosts",
                                     call = {
                                         subscription.doFetchPosts =
                                             menu?.selectOption(null, "fetchPosts", true, true)
                                                 ?: subscription.doFetchPosts;
                                     },
-                                    invokeParent = false
+                                    invokeParent = false,
+                                    showSwitch = true
                                 ) else null/*,,
 
                         SlideUpMenuGroup(container.context, "Actions",
