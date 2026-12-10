@@ -630,6 +630,8 @@ class StateApp {
         if(StateSubscriptions.instance.shouldMigrate())
             StateSubscriptions.instance.tryMigrateIfNecessary();
 
+        StateDownloads.instance.resumePlaylistExports();
+
         if(Settings.instance.downloads.shouldDownload()) {
             Logger.i(TAG, "MainApp Started: Check [Downloads]");
             StateDownloads.instance.checkForOutdatedPlaylists();
@@ -640,7 +642,7 @@ class StateApp {
         }
 
         //Official updates can't be installed over this build, stop background downloads scheduled by earlier versions
-        WorkManager.getInstance(context).cancelUniqueWork(UpdateCheckWorker.UNIQUE_WORK_NAME);
+        getWorkManager(context).cancelUniqueWork(UpdateCheckWorker.UNIQUE_WORK_NAME);
         scopeOrNull?.launch(Dispatchers.IO) {
             StateUpdate.instance.removeDownloadedUpdates(context)
         }
@@ -844,7 +846,7 @@ class StateApp {
 
     fun scheduleBackgroundWork(context: Context, active: Boolean = true, intervalMinutes: Int = 60 * 12) {
         try {
-            val wm = WorkManager.getInstance(context);
+            val wm = getWorkManager(context);
 
             if (active) {
                 //Bluejay: log instead of the debug-build toast shown on every launch
@@ -1062,6 +1064,17 @@ class StateApp {
 
     companion object {
         private val TAG = "StateApp";
+
+        fun getWorkManager(context: Context): WorkManager {
+            if (!WorkManager.isInitialized()) {
+                try {
+                    WorkManager.initialize(context.applicationContext, androidx.work.Configuration.Builder().build());
+                } catch (ex: IllegalStateException) {
+                    Logger.w(TAG, "WorkManager initialize raced", ex);
+                }
+            }
+            return WorkManager.getInstance(context);
+        }
         @SuppressLint("StaticFieldLeak") //This is only alive while MainActivity is alive
         private var _instance : StateApp? = null;
         val instance : StateApp
